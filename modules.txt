@@ -17,3 +17,4 @@ requests
 speedtest-cli
 pynput
 plyer
+keyboard

@@ -32,11 +32,7 @@ from plyer import notification
 
 flags = QtCore.Qt.WindowFlags(QtCore.Qt.FramelessWindowHint)
 
-engine = pyttsx3.init("sapi5")
-voices = engine.getProperty("voices")
-engine.setProperty("voice", voices[1].id)
-# engine.setProperty("rate", 150)
-# engine.setProperty("pitch", 50)
+
 keyboard = Controller()
 
 # print(voices[1].name)
@@ -72,6 +68,11 @@ def setOutput(text):
 
 
 def speak(audio):
+    engine = pyttsx3.init("sapi5")
+    voices = engine.getProperty("voices")
+    engine.setProperty("voice", voices[1].id)
+    # engine.setProperty("rate", 150)
+    # engine.setProperty("pitch", 50)
     setOutput(audio)
     engine.say(audio)
     engine.runAndWait()
@@ -80,10 +81,10 @@ def speak(audio):
 def takeCommand():
     r = sr.Recognizer()
     r.energy_threshold = 300
-    
+
     with sr.Microphone(device_index=2) as source:
         print("listening....")
-        speak("listening...")
+        setOutput("listening...")
         r.pause_threshold = 1
         r.adjust_for_ambient_noise(source, duration=1)
         audio = r.listen(source)

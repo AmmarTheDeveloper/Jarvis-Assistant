@@ -1,0 +1,19 @@
+pyttsx3
+SpeechRecognition
+# webbrowser
+datetime
+lsHotword
+wikipedia
+geocoder
+geopy
+# subprocess
+PyQt5
+opencv-python
+pyjokes
+PyAutoGUI
+pywhatkit
+beautifulsoup4
+requests
+speedtest-cli
+pynput
+plyer
